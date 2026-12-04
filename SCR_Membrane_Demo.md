@@ -2,6 +2,29 @@
 
 The membrane is a separate view in the RayNeo scene. The **left** shows a scripted ripple. The **right** shows motion generated ahead of time by PIA. Both react to the same skin conductance response (SCR) frequency reading. Unity reads `scr_frequency_z` from the selected sensor, changes the outline continuously and plays both accents together at the selected threshold.
 
+## Build the headset APK
+
+1. Open this branch with Unity **2022.3.36f1**. Follow the [RayNeo build guide](README.md#build-from-source) for Android setup. Select **Android** and keep `Assets/Scenes/ampPortable_xrGlassesDemo.unity` as the only enabled build scene.
+2. To install alongside the regular viewer, set **Product Name** to `AMPLIFY SCR Membrane` and **Android Package Name** to `com.tus.rayneo.xrscore.membrane` in Player Settings. The test build uses the scene’s default accent threshold of zero.
+3. In **Build Settings**, select **Development Build**, clear **Build App Bundle**, then choose **Build** and save `AMPLIFY_SCR_Membrane.apk`. The branch includes the prepared motion asset.
+
+## Test on RayNeo
+
+1. Start the synthetic replay using the Redis and Python commands in [Run it in the Unity Editor](#run-it-in-the-unity-editor). Start the feed before launching the app so Unity can discover `DEMO-SCR`.
+2. Connect the glasses with a USB data cable, enable USB debugging and accept the authorisation prompt on the glasses. Use the RayNeo serial from `adb devices -l`. With ADB on your PATH, run the following from the folder containing the APK. Use the filename of the APK you are installing. [RayNeo installation guide](README.md#install-on-rayneo-x3-pro)
+
+   ```powershell
+   adb devices -l
+   $rayNeo = "PASTE_THE_RAYNEO_SERIAL_HERE"
+   adb -s $rayNeo install -r ".\AMPLIFY_SCR_Membrane.apk"
+   adb -s $rayNeo reverse tcp:16379 tcp:16379
+   ```
+
+3. Keep USB connected and open **AMPLIFY SCR Membrane**. Enter host `127.0.0.1` and port `16379`, then confirm. For a wireless test, put the glasses and Redis computer on the same Wi-Fi and enter the computer’s LAN address and the port of a network-reachable Redis broker. [USB reverse forwarding](https://developer.android.com/develop/ui/views/layout/webapps/access-local-server)
+4. From the original score board, tap the right temple four times to reach the membrane. Check whether both panels are comfortably in view, whether the rim movement and inner accent are distinguishable at a glance against the room, and whether one more tap returns to the score board.
+
+The view cycle and both thresholds were verified in Unity Game view. The debug-signed ARM64 development APK was built from `5f8c907`. The placement, readability and switching checks are for the headset session.
+
 ## Run it in the Unity Editor
 
 1. Use Unity **2022.3.36f1** and open [the RayNeo scene](Assets/Scenes/ampPortable_xrGlassesDemo.unity).
@@ -21,5 +44,3 @@ The membrane is a separate view in the RayNeo scene. The **left** shows a script
 2. On the prefab instance, assign **Sensor Stream** in **Score Board Scr Motion** to the existing `SensorStreamCoordinator` on `AppRoot`. If that scene creates the coordinator at runtime, add the component to `AppRoot` in the Inspector so the prefab can reference it. The app’s bootstrapper configures that same component.
 3. Append the prefab instance to **Visualization Roots** on `InteractionManager` → `RayNeoTempleVisualizationToggle`. Leave **Start Index** pointing to the existing default view. This adds the membrane to the right-temple tap cycle.
 4. For a labelled menu button, wire its **On Click** to `RayNeoTempleVisualizationToggle.Show(int)` and pass the membrane’s zero-based index in **Visualization Roots**. It is **4** in the included scene. For an APK, set **Default Accent Threshold** on the instance before building. Use the existing [RayNeo build guide](README.md#build-from-source) and check the view on the glasses.
-
-The branch includes the prepared motion. A Redis replay or live publisher controls playback timing. The headset integration still needs a device check for position, visibility and temple navigation.
