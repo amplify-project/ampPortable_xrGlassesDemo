@@ -4,6 +4,8 @@ XR Score Viewer is a Unity proof-of-concept for displaying live audience physiol
 
 The current app shows **one selected sensor at a time**. Redis carries live data from an external acquisition/analysis system; the glasses display that data. A fourth view, ArtistViz, is currently a placeholder.
 
+This branch adds an [SCR membrane comparison](SCR_Membrane_Demo.md) to the visualisation cycle, with a guide for wiring it into another scene or menu.
+
 ## Contents
 
 - [Dependencies](#dependencies)
