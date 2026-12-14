@@ -965,7 +965,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5215725546370811409, guid: f76925451474e044490134be6cd2b2bd, type: 3}
       propertyPath: pathOrFileName
-      value: Corridinho do Algarve - Soprano Sax_singleImgCropped.png
+      value: controlnet-score.png
+      objectReference: {fileID: 0}
+    - target: {fileID: 5215725546370811409, guid: f76925451474e044490134be6cd2b2bd, type: 3}
+      propertyPath: loadOnStart
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7352656975339755639, guid: f76925451474e044490134be6cd2b2bd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1015,6 +1019,11 @@ PrefabInstance:
 --- !u!4 &720777881 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7352656975339755639, guid: f76925451474e044490134be6cd2b2bd, type: 3}
+  m_PrefabInstance: {fileID: 720777880}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &720777882 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7983190993596498600, guid: f76925451474e044490134be6cd2b2bd, type: 3}
   m_PrefabInstance: {fileID: 720777880}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &790806163
@@ -1881,6 +1890,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1639454966}
   - component: {fileID: 1639454965}
+  - component: {fileID: 1639454967}
   m_Layer: 0
   m_Name: AppRoot
   m_TagString: Untagged
@@ -1955,6 +1965,20 @@ MonoBehaviour:
   GraphGroupBoundsPadding: {x: 0.05, y: 0.05, z: 0.05}
   SpawnPosition: {x: 0, y: 1.2, z: 2}
   SpawnRotationEuler: {x: 0, y: 0, z: 0}
+--- !u!114 &1639454967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639454964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d6fc4ca2d5043a09e4a557eceac1aba, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  visualizerBindings: []
+  logSelectionChanges: 1
 --- !u!4 &1639454966
 Transform:
   m_ObjectHideFlags: 0
@@ -2358,6 +2382,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2056354647}
+  - component: {fileID: 2056354648}
+  - component: {fileID: 2056354649}
   m_Layer: 0
   m_Name: ImageBoardParent
   m_TagString: Untagged
@@ -2385,6 +2411,39 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2056354648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056354646}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98ad36767fda48abb2efb591c7d489c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  sensorStream: {fileID: 1639454967}
+  scoreBoard: {fileID: 720777882}
+  baselineScore: {fileID: 2800000, guid: 60d99111313b4e609191157ca0699870, type: 3}
+  pulseScore: {fileID: 2800000, guid: 10d08a4b02f5404693340f4054aab5a5, type: 3}
+  logImageChanges: 1
+--- !u!114 &2056354649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056354646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc7e34f4aa114ca095c99bbd5e065708, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  sensorStream: {fileID: 1639454967}
+  scoreBoard: {fileID: 720777882}
+  comparisonAtlas: {fileID: 2800000, guid: 32e7c79f004242828f8c62df35d24af1, type: 3}
+  motionShader: {fileID: 4800000, guid: 94aa70de166e42ee9a978be710623044, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
